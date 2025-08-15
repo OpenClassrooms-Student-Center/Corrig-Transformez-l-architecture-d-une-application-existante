@@ -20,9 +20,5 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
-        Tag::factory()->count(10)->create();
-
-        Note::factory()->count(10)->create();
-
     }
 }

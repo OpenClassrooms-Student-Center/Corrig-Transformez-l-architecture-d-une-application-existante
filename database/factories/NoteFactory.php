@@ -3,8 +3,6 @@
 namespace Database\Factories;
 
 use App\Models\User;
-use App\Models\Tag;
-
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -21,7 +19,6 @@ class NoteFactory extends Factory
     {
         return [
             'user_id' => User::factory(),  
-            'tag_id' => Tag::factory(),
             'text' => $this->faker->paragraphs(2, true),
         ];
     }

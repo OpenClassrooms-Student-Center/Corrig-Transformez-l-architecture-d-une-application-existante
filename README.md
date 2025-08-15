@@ -30,6 +30,6 @@ https://github.com/coreybutler/nvm-windows#readme
 
 5. Start Herd
 
-6. Access `http://monolithic-app.test` from your browser
+6. Access `http://mvc-php-react.test` from your browser
 
 You are setup!

@@ -15,12 +15,10 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
             $table->unsignedBigInteger('user_id');
-            $table->unsignedBigInteger('tag_id');
             $table->text('text');
 
             // Foreign key constraint to users table
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
-            $table->foreign('tag_id')->references('id')->on('tags')->onDelete('cascade');
         });
     }
 
