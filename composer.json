@@ -1,6 +1,6 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/monolithic-arch",
+    "name": "laravel/mvc-php-react",
     "type": "project",
     "description": "Evolving monolithic architecture",
     "keywords": [
