@@ -1,11 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import axios from 'axios';
+import useNotesStore from '../stores/useNotesStore.js';
 
 const Notes = () => {
-    const [notes, setNotes] = useState([]);
-    const [text, setText] = useState('');
-    const [message, setMessage] = useState('');
-    const [loading, setLoading] = useState(false);
+    const { 
+        notes, 
+        text, 
+        message, 
+        loading, 
+        setText, 
+        loadNotes, 
+        addNote, 
+        deleteNote 
+    } = useNotesStore();
 
     // Setup axios defaults for CSRF
     useEffect(() => {
@@ -16,45 +23,15 @@ const Notes = () => {
         axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
         
         loadNotes();
-    }, []);
-
-    const loadNotes = async () => {
-        try {
-            const response = await axios.get('/api/notes');
-            setNotes(response.data);
-        } catch (error) {
-            console.error('Error loading notes:', error);
-            setMessage('Error loading notes');
-        }
-    };
+    }, [loadNotes]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        if (!text.trim()) return;
-
-        setLoading(true);
-        try {
-            const response = await axios.post('/api/notes', { text });
-            setMessage(response.data.message);
-            setText('');
-            loadNotes();
-        } catch (error) {
-            console.error('Error creating note:', error);
-            setMessage('Error creating note');
-        } finally {
-            setLoading(false);
-        }
+        await addNote(text);
     };
 
     const handleDelete = async (noteId) => {
-        try {
-            await axios.delete(`/api/notes/${noteId}`);
-            setMessage('Note deleted successfully');
-            loadNotes();
-        } catch (error) {
-            console.error('Error deleting note:', error);
-            setMessage('Error deleting note');
-        }
+        await deleteNote(noteId);
     };
 
     return (

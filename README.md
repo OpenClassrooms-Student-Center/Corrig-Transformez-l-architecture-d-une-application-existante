@@ -7,10 +7,10 @@ from a monolithic Laravel + Livewire architecture to a Laravel + React architect
 
 ## Implemented Changes
 
-### Frontend Migration
-- **Notes Component**: Migrated from Livewire to React JSX
-- **API Integration**: React component now consumes REST API endpoints
-- **State Management**: Uses React hooks for local state management
+### Frontend Architecture
+- **View Layer**: React JSX components for UI presentation (`Notes.jsx`)
+- **State Management**: Zustand stores for centralized state and API communication (`useNotesStore.js`)
+- **Benefits**: Centralized state management with Zustand, clean separation between UI and business logic
 
 ### Backend MVC
 - **Controller Layer**: `NoteController` refactored to handle only HTTP concerns
@@ -21,10 +21,12 @@ from a monolithic Laravel + Livewire architecture to a Laravel + React architect
 - **Dependency Injection**: Interface-based injection with service provider binding
 
 ### Architecture Benefits
-- **Separation of Concerns**: Clear separation between HTTP, business logic, and data access layers
+- **Centralized State Management**: Zustand stores provide predictable state updates and actions
+- **UI/Logic Separation**: React components focus on presentation, Zustand handles state and API calls
+- **Backend MVC + Repository**: Clear separation between HTTP, business logic, and data access layers
 - **Data Access Abstraction**: Repository pattern isolates database concerns from business logic
 - **Testability**: Each layer can be tested independently with easy mocking
-- **Maintainability**: Business logic centralized in service classes
+- **Maintainability**: Business logic centralized in service classes and Zustand stores
 - **Flexibility**: Easy to switch data sources without affecting business logic
 - **Type Safety**: DTOs and interfaces provide consistent data structures
 
