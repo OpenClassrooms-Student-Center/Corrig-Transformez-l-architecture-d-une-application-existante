@@ -32,10 +32,11 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
+      - name: Clear npm credentials
+        run: rm -f ~/.npmrc
+
       - name: Install Node Dependencies
-        run: |
-          npm config set registry https://registry.npmjs.org/
-          npm install --no-fund --no-audit
+        run: npm ci
 
       - name: Add Flux Credentials Loaded From ENV
         run: composer config http-basic.composer.fluxui.dev "${{ secrets.FLUX_USERNAME }}" "${{ secrets.FLUX_LICENSE_KEY }}"

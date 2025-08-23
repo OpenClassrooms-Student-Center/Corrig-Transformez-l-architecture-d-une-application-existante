@@ -31,10 +31,11 @@ jobs:
       - name: Install Composer Dependencies
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
 
+      - name: Clear npm credentials
+        run: rm -f ~/.npmrc
+
       - name: Install Node Dependencies
-        run: |
-          npm config set registry https://registry.npmjs.org/
-          npm install --no-fund --no-audit
+        run: npm ci
 
       - name: Run Pint
         run: vendor/bin/pint
