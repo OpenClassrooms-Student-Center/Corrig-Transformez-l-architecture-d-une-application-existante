@@ -2,13 +2,14 @@
 
 # Plot
 
-Renote is an application that allows user to take and store notes.
-In renote, a user can:
-- create notes
-- visualize notes
-- define relationship between the notes
-- define tags
-- and associate a tag to a note.
+This code contains the minimal changes required to migrate the [Renote application](https://github.com/OpenClassrooms-Student-Center/Transformez-l-architecture-d-une-application-existante)
+from a monolithic Laravel + Livewire architecture to a Laravel + React architecture.
+
+This code demonstrates how the "Notes component" was migrated to React.
+
+What remains to do:
+- Migrate authentication to React components
+- Add back the Tag component (removed for simplification)
 
 ## Install
 
