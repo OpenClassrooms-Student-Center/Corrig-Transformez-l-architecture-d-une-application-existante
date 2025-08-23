@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Renote is a Laravel application for note-taking with user authentication. The application allows users to create, view, and delete personal notes. This is a monolithic architecture using Laravel with Livewire for reactive components and Tailwind CSS for styling.
+Renote is a Laravel + React application for note-taking with user authentication. The application allows users to create, view, and delete personal notes. This demonstrates migration from monolithic Laravel + Livewire to Laravel + React with proper MVC + Repository backend and Zustand frontend state management.
 
 ## Development Commands
 
@@ -30,8 +30,14 @@ php artisan test             # Run tests with output formatting
 
 ### Testing
 ```bash
+# Backend Tests
 composer test   # Run full test suite (clears config first)
 ./vendor/bin/pest # Run tests directly with Pest
+php artisan test --filter=Notes # Run specific Notes tests
+
+# Frontend Tests  
+npm test        # Run frontend tests with Vitest
+npm run test:ui # Run tests with UI interface
 ```
 
 ### Code Quality
@@ -41,27 +47,27 @@ composer test   # Run full test suite (clears config first)
 
 ## Architecture
 
-### Backend (Laravel)
+### Backend (Laravel MVC + Repository Pattern)
+- **Controllers**: `app/Http/Controllers/` - HTTP request handling only
+- **Services**: `app/Services/` - Business logic layer (e.g., `NoteService`)
+- **Repositories**: `app/Repositories/` - Data access abstraction layer
+- **DTOs**: `app/DTOs/` - Data transfer objects for type-safe data handling
+- **Form Requests**: `app/Http/Requests/` - Validation logic
 - **Models**: `app/Models/` - Eloquent models (Note, User)
-- **Livewire Components**: `app/Livewire/` - Interactive components (Notes management)
-- **Controllers**: `app/Http/Controllers/` - Traditional controllers and auth controllers
-- **Routes**: `routes/web.php` - Web routes using Livewire Volt for some endpoints
 - **Database**: SQLite database at `database/database.sqlite`
 
-### Frontend
+### Frontend (React + Zustand)
+- **Components**: `resources/js/components/` - React JSX components (e.g., `Notes.jsx`)
+- **Stores**: `resources/js/stores/` - Zustand state management (e.g., `useNotesStore.js`)
 - **Views**: `resources/views/` - Blade templates with Flux UI components
-- **Livewire Views**: `resources/views/livewire/` - Component templates
-- **Assets**: `resources/js/app.js` and `resources/css/app.css` - Vite-bundled assets
-- **Styling**: Tailwind CSS v4 with Vite integration
+- **Assets**: `resources/js/app.jsx` and `resources/css/app.css` - Vite-bundled assets
 
 ### Key Technologies
-- Laravel 12.x with PHP 8.2+
-- Livewire for reactive components
-- Livewire Flux for UI components
-- Livewire Volt for file-based routing
-- Tailwind CSS v4
-- Vite for asset bundling
-- Pest for testing
+- **Backend**: Laravel 12.x with PHP 8.2+, Pest for testing
+- **Frontend**: React 18, Zustand for state management, Vitest for testing
+- **UI**: Livewire Flux components, Tailwind CSS v4
+- **Build**: Vite for asset bundling
+- **Auth**: Laravel authentication (Livewire Volt for some routes)
 
 ### Database Schema
 - **users**: Standard Laravel user authentication
@@ -73,4 +79,28 @@ The application runs on `http://mvc-php-react.test` when using Laravel Herd. Ens
 
 ## Testing Framework
 
-Tests use Pest (PHP testing framework) with Laravel integration. Test files are in `tests/Feature/` and `tests/Unit/`. The application includes authentication tests and basic feature tests.
+### Backend Tests (Pest)
+- **Feature Tests**: `tests/Feature/` - API integration tests with database
+- **Unit Tests**: `tests/Unit/` - Service layer tests with mocked dependencies  
+- Uses RefreshDatabase trait and factories for clean test state
+- 12 passing tests covering authentication, CRUD operations, validation
+
+### Frontend Tests (Vitest)
+- **Component Tests**: `resources/js/tests/components/` - React component tests
+- **Store Tests**: `resources/js/tests/stores/` - Zustand store unit tests
+- Uses React Testing Library and jsdom environment
+- Tests state management, user interactions, and API integration
+
+## CI/CD Configuration
+
+The project includes GitHub Actions workflows for automated testing and code quality:
+
+### Dependencies & Build Process
+- **Backend**: Requires PHP 8.4, Composer dependencies, uses in-memory SQLite database for tests
+- **Frontend**: Requires Node.js 22
+- **Important**: Uses `package-lock.json` for deterministic installs - do not delete this file as we are using `npm ci` in Ci/Cd.
+
+### Database Configuration
+- **Development**: Uses SQLite database at `database/database.sqlite`
+- **CI/CD Testing**: Uses in-memory SQLite database (default PHP configuration)
+- Tests automatically use `:memory:` database for faster execution and isolation
