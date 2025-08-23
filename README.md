@@ -3,13 +3,34 @@
 # Plot
 
 This code contains the minimal changes required to migrate the [Renote application](https://github.com/OpenClassrooms-Student-Center/Transformez-l-architecture-d-une-application-existante)
-from a monolithic Laravel + Livewire architecture to a Laravel + React architecture.
+from a monolithic Laravel + Livewire architecture to a Laravel + React architecture with proper MVC backend structure.
 
-This code demonstrates how the "Notes component" was migrated to React.
+## Implemented Changes
 
-What remains to do:
+### Frontend Migration
+- **Notes Component**: Migrated from Livewire to React JSX
+- **API Integration**: React component now consumes REST API endpoints
+- **State Management**: Uses React hooks for local state management
+
+### Backend MVC
+- **Controller Layer**: `NoteController` refactored to handle only HTTP concerns
+- **Service Layer**: `NoteService` created with business logic for CRUD operations
+- **Repository Layer**: `NoteRepository` and `NoteRepositoryInterface` for data access abstraction
+- **DTOs**: Data Transfer Objects (`CreateNoteDTO`, `NoteDTO`) for type-safe data handling
+- **Form Requests**: `StoreNoteRequest` for centralized validation logic
+- **Dependency Injection**: Interface-based injection with service provider binding
+
+### Architecture Benefits
+- **Separation of Concerns**: Clear separation between HTTP, business logic, and data access layers
+- **Data Access Abstraction**: Repository pattern isolates database concerns from business logic
+- **Testability**: Each layer can be tested independently with easy mocking
+- **Maintainability**: Business logic centralized in service classes
+- **Flexibility**: Easy to switch data sources without affecting business logic
+- **Type Safety**: DTOs and interfaces provide consistent data structures
+
+## What remains to do:
 - Migrate authentication to React components
-- Add back the Tag component (removed for simplification)
+- Add back and migrate the Tag component (removed for simplification)
 
 ## Install
 

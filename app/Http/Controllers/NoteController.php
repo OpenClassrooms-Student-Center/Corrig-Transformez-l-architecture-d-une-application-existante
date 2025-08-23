@@ -2,29 +2,31 @@
 
 namespace App\Http\Controllers;
 
+use App\DTOs\CreateNoteDTO;
+use App\Http\Requests\StoreNoteRequest;
 use App\Models\Note;
-use Illuminate\Http\Request;
+use App\Services\NoteService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
 
 class NoteController extends Controller
 {
-    public function index()
+    public function __construct(
+        private readonly NoteService $noteService
+    ) {
+    }
+
+    public function index(): JsonResponse
     {
-        $notes = Note::where('user_id', Auth::id())->latest()->get();
+        $notes = $this->noteService->getAllNotesForUser(Auth::id());
         
         return response()->json($notes);
     }
 
-    public function store(Request $request)
+    public function store(StoreNoteRequest $request): JsonResponse
     {
-        $request->validate([
-            'text' => 'required|string',
-        ]);
-
-        $note = Note::create([
-            'user_id' => Auth::id(),
-            'text' => $request->text,
-        ]);
+        $dto = CreateNoteDTO::fromRequest($request->validated(), Auth::id());
+        $note = $this->noteService->createNote($dto);
 
         return response()->json([
             'message' => 'Note created successfully',
@@ -32,15 +34,13 @@ class NoteController extends Controller
         ], 201);
     }
 
-    public function destroy(Note $note)
+    public function destroy(Note $note): JsonResponse
     {
-        // Ensure user can only delete their own notes
-        if ($note->user_id !== Auth::id()) {
+        try {
+            $this->noteService->deleteNote($note, Auth::id());
+            return response()->json(['message' => 'Note deleted successfully']);
+        } catch (\Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException $e) {
             return response()->json(['message' => 'Unauthorized'], 403);
         }
-
-        $note->delete();
-
-        return response()->json(['message' => 'Note deleted successfully']);
     }
 }
