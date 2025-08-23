@@ -33,7 +33,9 @@ jobs:
           cache: 'npm'
 
       - name: Install Node Dependencies
-        run: npm install --no-fund --no-audit
+        run: |
+          npm config set registry https://registry.npmjs.org/
+          npm install --no-fund --no-audit
 
       - name: Add Flux Credentials Loaded From ENV
         run: composer config http-basic.composer.fluxui.dev "${{ secrets.FLUX_USERNAME }}" "${{ secrets.FLUX_LICENSE_KEY }}"

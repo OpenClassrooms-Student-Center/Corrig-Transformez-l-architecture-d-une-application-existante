@@ -32,7 +32,9 @@ jobs:
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
 
       - name: Install Node Dependencies
-        run: npm install --no-fund --no-audit
+        run: |
+          npm config set registry https://registry.npmjs.org/
+          npm install --no-fund --no-audit
 
       - name: Run Pint
         run: vendor/bin/pint
